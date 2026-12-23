@@ -19,7 +19,7 @@ If you have questions about that, please let us know in the PR.
 
 == Building and compiling Neo4j-OGM Spring
 
-You need Maven and JDK17+. To run all tests, a working Docker installation is required.
+You need Maven and JDK 26+ (the artifacts still target Java 17). To run all tests, a working Docker installation is required.
 
 Build with
 

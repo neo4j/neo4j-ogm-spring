@@ -27,7 +27,7 @@
 
 	<groupId>org.neo4j</groupId>
 	<artifactId>neo4j-ogm-spring-parent</artifactId>
-	<version>2.2.1-SNAPSHOT</version>
+	<version>2.3.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>Neo4j-OGM (Spring Parent)</name>
@@ -178,14 +178,16 @@
 	<properties>
 		<dist.id>spring-data-neo4j</dist.id>
 		<exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
+		<java-build.version>26</java-build.version>
 		<java.version>17</java.version>
+		<!-- The parent configures offline links, but skips unpacking them by default. -->
+		<javadoc.offline-links.skip>false</javadoc.offline-links.skip>
 		<kotlin.api.target>2.2</kotlin.api.target>
 		<license-maven-plugin.version>5.1.2</license-maven-plugin.version>
 		<logback>1.6.10</logback>
 		<maven-checkstyle-plugin.version>3.3.0</maven-checkstyle-plugin.version>
 		<maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
 		<maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
-		<maven-enforcer-plugin.version>3.6.1</maven-enforcer-plugin.version>
 		<maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
 		<maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
 		<maven-install-plugin.version>3.2.0</maven-install-plugin.version>
@@ -342,7 +344,7 @@
 					<configuration>
 						<rules>
 							<requireJavaVersion>
-								<version>${java.version}</version>
+								<version>${java-build.version}</version>
 							</requireJavaVersion>
 							<requireMavenVersion>
 								<version>${maven.version}</version>
@@ -450,18 +452,6 @@
 									<version>(?i).+-?(alpha|beta).+</version>
 								</ignoreVersion>
 							</ignoreVersions>
-							<rules>
-								<rule>
-									<groupId>org.neo4j.test</groupId>
-									<artifactId>neo4j-harness</artifactId>
-									<ignoreVersions>
-										<ignoreVersion>
-											<type>range</type>
-											<version>[2025.01.0,)</version>
-										</ignoreVersion>
-									</ignoreVersions>
-								</rule>
-							</rules>
 						</ruleSet>
 					</configuration>
 				</plugin>

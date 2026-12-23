@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-java@17f84c3641ba7b8f6deff6309fc4c864478f5d62 # v3.14.1
         with:
           distribution: zulu
-          java-version: 17
+          java-version: 26
 
       - name: 'Cache Maven packages'
         uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
